@@ -48,7 +48,7 @@ const Login = () => {
                                 <Sparkles className="w-8 h-8 text-white" />
                             </div>
                             <h2 className="text-4xl font-bold text-white mb-2 drop-shadow-lg">Welcome Back</h2>
-                            <p className="text-white/80 text-sm">Performance Evaluation System</p>
+                            <p className="text-white/80 text-sm"> Bk Performance Evaluation System by Biniyam Kebede</p>
                         </div>
 
                         <div className="space-y-5">

@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Department {
+  id        Int        @id @default(autoincrement())
+  name      String
+  employees Employee[]
+  evaluations Evaluation[]
+}
+
+model Employee {
+  id           Int          @id @default(autoincrement())
+  name         String
+  position     String
+  departmentId Int
+  department   Department   @relation(fields: [departmentId], references: [id])
+  evaluations  Evaluation[]
+}
+
+model Category {
+  id        Int        @id @default(autoincrement())
+  name      String
+  questions Question[]
+}
+
+model Question {
+  id         Int              @id @default(autoincrement())
+  text       String
+  categoryId Int
+  category   Category         @relation(fields: [categoryId], references: [id])
+  weights    QuestionWeight[]
+  answers    EvaluationAnswer[]
+}
+
+model QuestionWeight {
+  id            Int      @id @default(autoincrement())
+  questionId    Int
+  question      Question @relation(fields: [questionId], references: [id])
+  employeeCategory String   // SMT, DIVISION_HEAD, EMPLOYEE
+  weight        Float
+}
+
+model Evaluation {
+  id            Int                @id @default(autoincrement())
+  evaluateeId   Int?
+  evaluateeName String             @default("")
+  departmentId  Int                @default(1)
+  evaluatorName String
+  employeeCategory String             // SMT, DIVISION_HEAD, EMPLOYEE
+  evaluatorRole String             @default("")
+  evaluateeRole String             @default("")
+  division      String             @default("")
+  quarter       String             @default("")
+  totalScore    Float
+  percentile    Float    @default(0)
+  createdAt     DateTime @default(now())
+
+  evaluatee     Employee? @relation(fields: [evaluateeId], references: [id])
+  department    Department @relation(fields: [departmentId], references: [id])
+  answers       EvaluationAnswer[]
+}
+
+model EvaluationAnswer {
+  id           Int        @id @default(autoincrement())
+  evaluationId Int
+  evaluation   Evaluation @relation(fields: [evaluationId], references: [id])
+  questionId   Int
+  question     Question   @relation(fields: [questionId], references: [id])
+  rating       Int        // 1-5
+  score        Float      // rating * weight
+}

@@ -107,7 +107,7 @@ const EvaluationSummary = () => {
 
             {/* Print Header */}
             <div className="hidden print:block text-center mb-8">
-                <h1 className="text-2xl font-bold text-gray-900">Bethzatha Health Services PLC</h1>
+                <h1 className="text-2xl font-bold text-gray-900">XXXXXXXX PLC</h1>
                 <h2 className="text-xl font-semibold text-gray-800 mt-2">
                     {evaluation.quarter} Quarter Performance Evaluation Report 2025/26 GC
                 </h2>
